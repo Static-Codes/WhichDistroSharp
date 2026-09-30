@@ -9,15 +9,24 @@
     <Title>WhichDistroSharp</Title>
     <Description>Detect the Linux distribution your application is running on.</Description>
     <Authors>Static Codes</Authors>
-    <PackageVersion>1.0.0</PackageVersion>
+    <PackageVersion>1.0.1</PackageVersion>
   </PropertyGroup>
 
   <!-- Dynamically importing all source generators in WhichDistroSharp.SourceGenerators/*.cs -->
   <ItemGroup>
-    <ProjectReference 
-      Include="../WhichDistroSharp.SourceGenerators/WhichDistroSharp.SourceGenerators.csproj" 
-      OutputItemType="Analyzer" 
+    <ProjectReference
+      Include="../WhichDistroSharp.SourceGenerators/WhichDistroSharp.SourceGenerators.csproj"
+      OutputItemType="Analyzer"
       ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Declared as an AdditionalFile so editing the table invalidates the compile. Without this the
+      generator's output is not an input to the up-to-date check, so a corrected row would keep
+      building against the previously generated code.
+    -->
+    <AdditionalFiles Include="Distros/package-managers.json" />
   </ItemGroup>
 
 </Project>
