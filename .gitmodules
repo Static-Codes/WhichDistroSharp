@@ -1,0 +1,3 @@
+[submodule "src/WhichDistroSharp/Distros"]
+	path = src/WhichDistroSharp/Distros
+	url = https://github.com/Static-Codes/os-release
